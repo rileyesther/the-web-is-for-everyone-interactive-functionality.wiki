@@ -92,3 +92,90 @@ Ik heb rekening gehouden met foutafhandeling om de robuustheid van mijn applicat
 **Optimalisatie:**
 
 Tot slot heb ik de code geoptimaliseerd door herhaaldelijk te testen en eventuele fouten snel op te lossen. Ik heb ook de code herzien en vereenvoudigd voor een betere leesbaarheid en onderhoud.
+
+**Code Conventies en Principes in de Webapplicatie:**
+
+Bij het ontwikkelen van de webapplicatie heb ik me gehouden aan verschillende code conventies en principes om de leesbaarheid, onderhoudbaarheid en efficiëntie van de code te verbeteren. Hieronder volgen enkele van de belangrijkste conventies en principes die zijn toegepast, met voorbeelden van de code die ik heb geschreven:
+
+1. **Duidelijke Variabele Namen:**
+   - Variabelen zijn benoemd met duidelijke en betekenisvolle namen die de functie of inhoud ervan beschrijven. Bijvoorbeeld:
+
+   ```javascript
+   const citySearch = document.getElementById('city-search');
+   const searchButton = document.querySelector('.search-button');
+   ```
+
+2. **Consistente Indentatie en Spatiëring:**
+   - De code is geïndenteerd en gespatieerd volgens een consistente conventie, zoals bijvoorbeeld het gebruik van vier spaties voor elke inspringing. Dit helpt bij het visueel structureren van de code en maakt het gemakkelijker om blokken code te onderscheiden. Bijvoorbeeld:
+
+   ```javascript
+   app.get('/artikel/:slug', function (request, response) {
+       Promise.all([
+           fetchJson(apiPosts + '?slug=' + request.params.slug),
+           fetchJson(apiShares + "?filter[slug][_eq]=" + request.params.slug)
+       ]).then(([apiData, shareData ]) => {
+           response.render("article.ejs", {
+               article : apiData[0],
+               share : shareData.data[0].shares
+           });
+       })
+   })
+   ```
+
+3. **Gebruik van Modules en Import/Export:**
+   - Om de code modulair en goed georganiseerd te houden, zijn functionaliteiten gegroepeerd in afzonderlijke modules en worden deze geïmporteerd en geëxporteerd waar nodig. Bijvoorbeeld:
+
+   ```javascript
+   import express from 'express';
+   import fetchJson from './helpers/fetch-json.js';
+   ```
+
+4. **DRY (Don't Repeat Yourself) Principes:**
+   - Herhaalde code is vermeden door gemeenschappelijke functies te abstraheren en te hergebruiken waar mogelijk. Bijvoorbeeld:
+
+   ```javascript
+   function searchHouses() {
+       // Zoeken naar huizen op basis van zoekterm
+   }
+   ```
+
+5. **Error Handling:**
+   - De code is voorzien van adequate foutafhandeling om robuustheid te garanderen. Bijvoorbeeld:
+
+   ```javascript
+   .catch(error => {
+       console.error('Error fetching houses data:', error);
+   });
+   ```
+
+6. **Gebruik van ES6+ Functies en Syntax:**
+   - Waar mogelijk zijn moderne JavaScript functies en syntaxis zoals arrow functions, destructuring, en template literals gebruikt. Bijvoorbeeld:
+
+   ```javascript
+   .then(response => response.json())
+   .then(data => {
+       // Verwerken van ontvangen data
+   })
+   ```
+
+7. **Commentaar en Documentatie:**
+   - Essentiële delen van de code zijn voorzien van commentaar om de functionaliteit en het doel ervan te verduidelijken. Bijvoorbeeld:
+
+   ```javascript
+   // Render de gefilterde huizen
+   data.forEach(house => {
+       const houseElement = createHouseElement(house);
+       housesContainer.appendChild(houseElement);
+   });
+   ```
+
+8. **Schaalbaarheid en Onderhoudbaarheid:**
+   - Bij het ontwerpen van de architectuur van de applicatie is rekening gehouden met schaalbaarheid en onderhoudbaarheid. Bijvoorbeeld:
+
+   ```javascript
+   app.get('/', function (req, res) {
+       // Afhandelen van het verzoek voor de startpagina
+   });
+   ```
+
+Door deze conventies en principes toe te passen, wordt de algehele kwaliteit van de code verbeterd en wordt een solide basis gelegd voor een goed functionerende en gemakkelijk te onderhouden webapplicatie.
