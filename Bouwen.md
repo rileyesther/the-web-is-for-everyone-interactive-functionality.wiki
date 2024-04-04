@@ -2,7 +2,7 @@
 
 **Het opzetten van de server:**
 
-Ik ben begonnen met het opzetten van de server door het importeren van het `express` pakket. Vervolgens heb ik een nieuwe Express-app aangemaakt en de EJS-template engine ingesteld om dynamische HTML-pagina's te renderen. Daarnaast heb ik ervoor gezorgd dat statische bestanden, zoals CSS en JavaScript, worden opgehaald uit de `public` map, wat zorgt voor een betere scheiding van concerns en een efficiëntere server-client interactie.
+Ik ben begonnen met het opzetten van de server door het importeren van het `express` pakket. Vervolgens heb ik een nieuwe Express-app aangemaakt en de EJS-template engine ingesteld om dynamische HTML-pagina's te renderen. Daarnaast heb ik ervoor gezorgd dat statische bestanden, zoals CSS en JavaScript, worden opgehaald uit de `public` map.
 
 ```javascript
 import express from 'express';
@@ -17,7 +17,7 @@ app.use(express.urlencoded({extended: true}));
 
 **Het ophalen van data vanuit een externe API:**
 
-Om data op te halen vanuit een externe API, heb ik de functie `fetchJson` geïmporteerd om JSON-gegevens van een URL te kunnen halen. Vervolgens heb ik de URL van de API gedefinieerd, waar mijn webapplicatie de benodigde gegevens kan vinden.
+Om data op te halen vanuit een externe API, heb ik de functie `fetchJson` geïmporteerd om JSON-gegevens van een URL te kunnen halen. Vervolgens heb ik de URL van de API gedefinieerd, waar mijn website de benodigde gegevens kan vinden.
 
 ```javascript
 import fetchJson from './helpers/fetch-json.js';
@@ -39,7 +39,7 @@ app.get('/', function (req, res) {
 
 **Interactie toevoegen:**
 
-Voor interactie heb ik een zoekfunctionaliteit geïmplementeerd met een eventlistener op een zoekknop. Hierdoor kunnen gebruikers zoeken naar specifieke huizen op basis van criteria zoals stad, prijs, etc.
+Voor interactie heb ik een zoekfunctionaliteit toegevoegd met een eventlistener op een zoekknop. Hierdoor kunnen gebruikers zoeken naar specifieke huizen op basis van zoek opdrachten zoals stad, prijs, etc.
 
 ```javascript
 document.addEventListener('DOMContentLoaded', function() {
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 **Styling toevoegen:**
 
-Voor visuele aantrekkelijkheid heb ik CSS-styling toegepast met flexbox en grid lay-outs om elementen op een mooie manier te positioneren. Ook heb ik aangepaste lettertypen toegevoegd voor een unieke uitstraling.
+Om de huisstijl van Funda aan te houden heb ik CSS-styling toegepast met flexbox en grid lay-outs om elementen op een mooie en profesionele  manier te plaatsen. Ook heb ik aangepaste lettertypen toegevoegd zodat het lijkt alsof mijn pagina nu al als het ware op de Funda website te vinden is.
 
 ```css
 /* CSS-styling voor positionering van elementen */
@@ -87,15 +87,15 @@ Voor visuele aantrekkelijkheid heb ik CSS-styling toegepast met flexbox en grid 
 
 **Foutafhandeling:**
 
-Ik heb rekening gehouden met foutafhandeling om de robuustheid van mijn applicatie te waarborgen. Bijvoorbeeld, als het ophalen van gegevens vanuit de API mislukt, wordt er een foutmelding weergegeven in de console.
+Ik heb ervoor gezorgd dat mijn applicatie goed omgaat met fouten. Bijvoorbeeld, als het niet lukt om gegevens op te halen vanuit de API, wordt er een bericht met de fout getoond in de console.
 
 **Optimalisatie:**
 
 Tot slot heb ik de code geoptimaliseerd door herhaaldelijk te testen en eventuele fouten snel op te lossen. Ik heb ook de code herzien en vereenvoudigd voor een betere leesbaarheid en onderhoud.
 
-**Code Conventies en Principes in de Webapplicatie:**
+# Code Conventies en Principes in mijn website:
 
-Bij het ontwikkelen van de webapplicatie heb ik me gehouden aan verschillende code conventies en principes om de leesbaarheid, onderhoudbaarheid en efficiëntie van de code te verbeteren. Hieronder volgen enkele van de belangrijkste conventies en principes die zijn toegepast, met voorbeelden van de code die ik heb geschreven:
+Bij het ontwikkelen van de website heb ik me gehouden aan verschillende code conventies en principes om de leesbaarheid, onderhoudbaarheid en efficiëntie van de code te verbeteren. Hieronder staan een paar van de belangrijkste conventies en principes die zijn toegepast in mijn mening, met voorbeelden van de code die ik heb geschreven:
 
 1. **Duidelijke Variabele Namen:**
    - Variabelen zijn benoemd met duidelijke en betekenisvolle namen die de functie of inhoud ervan beschrijven. Bijvoorbeeld:
@@ -104,23 +104,27 @@ Bij het ontwikkelen van de webapplicatie heb ik me gehouden aan verschillende co
    const citySearch = document.getElementById('city-search');
    const searchButton = document.querySelector('.search-button');
    ```
+2. **Leesbare en Begrijpelijke Commentaren:**
+   - Voeg commentaren toe die duidelijk uitleggen wat een stuk code doet. Zorg ervoor dat de commentaren beknopt zijn maar toch informatief.
 
-2. **Consistente Indentatie en Spatiëring:**
-   - De code is geïndenteerd en gespatieerd volgens een consistente conventie, zoals bijvoorbeeld het gebruik van vier spaties voor elke inspringing. Dit helpt bij het visueel structureren van de code en maakt het gemakkelijker om blokken code te onderscheiden. Bijvoorbeeld:
+Bijvoorbeeld:
 
-   ```javascript
-   app.get('/artikel/:slug', function (request, response) {
-       Promise.all([
-           fetchJson(apiPosts + '?slug=' + request.params.slug),
-           fetchJson(apiShares + "?filter[slug][_eq]=" + request.params.slug)
-       ]).then(([apiData, shareData ]) => {
-           response.render("article.ejs", {
-               article : apiData[0],
-               share : shareData.data[0].shares
-           });
-       })
-   })
-   ```
+```javascript
+Copy code
+// Fetch huizen data gebaseerd op de stad zoekterm
+fetch(`/huizen?stad=${zoekTerm}`)
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Het ophalen van huizen data is mislukt');
+        }
+        return response.json();
+    })
+    .then(data => {
+        // Code om huizen data te verwerken
+    })
+    .catch(error => {
+        console.error('Fout bij ophalen huizen data:', error);
+    }); ```
 
 3. **Gebruik van Modules en Import/Export:**
    - Om de code modulair en goed georganiseerd te houden, zijn functionaliteiten gegroepeerd in afzonderlijke modules en worden deze geïmporteerd en geëxporteerd waar nodig. Bijvoorbeeld:
