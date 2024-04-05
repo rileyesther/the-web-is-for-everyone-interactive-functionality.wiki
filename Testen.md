@@ -5,7 +5,8 @@ Ik werk samen met Yujin en Nadira onze bevindingen kan je hier zien
 
 het search element word bij veel browsers ondersteund
 
-![Screenshot 2024-04-05 at 02 11 49](https://github.com/rileyesther/the-web-is-for-everyone-interactive-functionality/assets/144009597/7fddcc7e-8031-41fe-8a23-ee5)
+![Screenshot 2024-04-05 at 02 11 49](https://github.com/rileyesther/the-web-is-for-everyone-interactive-functionality/assets/144009597/27b2f28d-c684-443a-a964-e38899136c97)
+
 
 
 de input number word ook bij veel browsers ondersteund
