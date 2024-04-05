@@ -75,6 +75,42 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 ```
 
+Om gebruikers meer opties te geven bij het zoeken naar huizen, heb ik een keuzemenu toegevoegd. In dit menu kun je kiezen hoe je de huizen wilt sorteren, bijvoorbeeld op recentheid, alfabetische volgorde of van goedkoop naar duur.
+
+Hier is een voorbeeld van hoe het werkt:
+
+```javascript
+document.addEventListener('DOMContentLoaded', function() {
+    const sortMenu = document.getElementById('sort-menu');
+    const housesContainer = document.getElementById('houses-container');
+
+    sortMenu.addEventListener('change', function() {
+        const selectedOption = sortMenu.value;
+
+        fetch(`/houses?sort=${selectedOption}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch sorted houses data');
+                }
+                return response.json();
+            })
+            .then(data => {
+                housesContainer.innerHTML = '';
+                data.forEach(house => {
+                    const houseElement = createHouseElement(house);
+                    housesContainer.appendChild(houseElement);
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching sorted houses data:', error);
+            });
+    });
+});
+```
+Met dit stukje code kun je bijvoorbeeld selecteren om de huizen op "recentheid" te sorteren. Als je dat doet, toont de website de nieuwste huizen bovenaan.
+
+
+
 **Styling toevoegen:**
 
 Om de huisstijl van Funda aan te houden heb ik CSS-styling toegepast met flexbox en grid lay-outs om elementen op een mooie en profesionele  manier te plaatsen. Ook heb ik aangepaste lettertypen toegevoegd zodat het lijkt alsof mijn pagina nu al als het ware op de Funda website te vinden is.
