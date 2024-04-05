@@ -14,7 +14,7 @@ Article word ook door veen browsers ondersteund
 1bc34edea)
 
 
-de range is kan je niet gebruiken als je javascript uit staat en de range die normaal blauw is word dan grijs omdat je de value niet meer kan zien het element word zelf wel ondersteund bij veel browsers
+Ik vind het wel opvallend dat class totaal andere resultaten heeft dan bijvoorbeeld search en article maar over het algemeen word class door veel browsers ondersteund.
 
 ![Screenshot 2024-04-05 at 02 14 48](https://github.com/rileyesther/the-web-is-for-everyone-interactive-functionality/assets/144009597/ec4c2791-4e18-41dc-804a-979fedbc5b64)
 
