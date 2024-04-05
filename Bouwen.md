@@ -103,7 +103,8 @@ fetch(`/houses?city=${searchTerm}`)
     })
     .catch(error => {
         console.error('Error fetching houses data:', error);
-    }); ```
+    }); 
+```
 
 **Optimalisatie:**
 
