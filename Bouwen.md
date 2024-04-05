@@ -109,6 +109,18 @@ document.addEventListener('DOMContentLoaded', function() {
 ```
 Met dit stukje code kun je bijvoorbeeld selecteren om de huizen op "recentheid" te sorteren. Als je dat doet, toont de website de nieuwste huizen bovenaan.
 
+**Event Listener toevoegen:** Het eerste wat de code doet, is wachten tot de HTML-pagina volledig is geladen. Dit wordt gedaan met document.addEventListener('DOMContentLoaded', function() {...});. Dit zorgt ervoor dat de code pas wordt uitgevoerd als alle elementen op de pagina klaar zijn om te worden gemanipuleerd.
+
+**Elementen selecteren:** Vervolgens zoekt de code naar twee elementen op de pagina: het keuzemenu (dropdown-menu) en het gedeelte waar de huizen worden weergegeven. Dit wordt gedaan met document.getElementById('sort-menu') en document.getElementById('houses-container').
+
+**Event Listener toevoegen aan het keuzemenu:** De code voegt een event listener toe aan het keuzemenu. Dit betekent dat wanneer de gebruiker een optie selecteert in het keuzemenu, er iets zal gebeuren. In dit geval wordt er een functie uitgevoerd telkens wanneer de waarde van het keuzemenu verandert. Dit wordt gedaan met sortMenu.addEventListener('change', function() {...});.
+
+**Geselecteerde optie ophalen:** Binnen de functie wordt eerst de geselecteerde optie uit het keuzemenu gehaald. Dit wordt gedaan met sortMenu.value.
+
+**Data ophalen en huizen sorteren:** Vervolgens wordt er data opgehaald van de server met behulp van de geselecteerde optie. Dit gebeurt door een fetch-verzoek te sturen naar de server en de geselecteerde optie mee te sturen als een queryparameter (bijvoorbeeld /houses?sort=recentheid). De server zal de huizen dan sorteren op basis van de gekozen optie en de gesorteerde lijst terugsturen naar de client.
+
+**Huizen weergeven:** Zodra de gesorteerde lijst met huizen is ontvangen, wordt de inhoud van het gedeelte waar de huizen worden weergegeven leeggemaakt en worden de gesorteerde huizen één voor één toegevoegd aan dit gedeelte.
+
 
 
 **Styling toevoegen:**
