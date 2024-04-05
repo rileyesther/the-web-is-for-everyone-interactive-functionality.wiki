@@ -1,7 +1,7 @@
 # Testen
 
 Browser test can i use html elementen en css
-Heb ik samen met Yujin en Nadira gedaan hier onder is te zien waar we allemaal achter zijn gekomen. 
+heb ik samen met Yujin en Nadira gedaan hier onder is te zien waar we allemaal achter zijn gekomen. 
 
 het search element word bij veel browsers ondersteund
 
