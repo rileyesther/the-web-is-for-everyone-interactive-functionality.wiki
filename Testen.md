@@ -25,6 +25,4 @@ Section word door veel browsers ondersteund
 
 
 
-opgevallen uit het testen
-grid en flexbox kan je bij iedere browsser ondersteund als javascript uitstaat dan word je pagina ook al weer anders omdat alle javascript elementen uitstaan de blauwe balk is nu grijs nu javascript uit staat en als je de balk verschuift dan gaan die nummers niet mee
 
