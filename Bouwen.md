@@ -90,7 +90,6 @@ Om de huisstijl van Funda aan te houden heb ik CSS-styling toegepast met flexbox
 Ik heb ervoor gezorgd dat mijn applicatie goed omgaat met fouten. Bijvoorbeeld, als het niet lukt om gegevens op te halen vanuit de API, wordt er een bericht met de fout getoond in de console.
 
 ```javascript
-Copy code
 fetch(`/houses?city=${searchTerm}`)
     .then(response => {
         if (!response.ok) {
