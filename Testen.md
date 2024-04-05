@@ -19,7 +19,7 @@ Ik vind het wel opvallend dat class totaal andere resultaten heeft dan bijvoorbe
 ![Screenshot 2024-04-05 at 02 14 48](https://github.com/rileyesther/the-web-is-for-everyone-interactive-functionality/assets/144009597/ec4c2791-4e18-41dc-804a-979fedbc5b64)
 
 
-flexbox word bij veel browsers ondersteund
+Section word door veel browsers ondersteund
 
 ![Screenshot 2024-04-05 at 02 15 14](https://github.com/rileyesther/the-web-is-for-everyone-interactive-functionality/assets/144009597/4af2b209-90e7-44be-92d5-ac27adb56e7a)
 
